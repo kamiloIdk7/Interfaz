@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASEFULL — Limpieza y frescura para tu hogar</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E8426F;
+    --pink-light: #f7c5d3;
+    --pink-dark: #c4294f;
+    --blue: #D6EAF8;
+    --blue-mid: #AED6F1;
+    --blue-accent: #5DADE2;
+    --white: #ffffff;
+    --gray-light: #F5F7FA;
+    --gray-mid: #e2e8f0;
+    --gray: #888;
+    --gray-dark: #555;
+    --text: #222;
+    --text-secondary: #666;
+    --text-muted: #aaa;
+    --text-placeholder: #ccc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-mid);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: box-shadow .3s;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: .5px;
+    text-decoration: none;
+    border: 2px solid var(--pink);
+    padding: 4px 14px;
+    border-radius: 4px;
+    transition: background .2s, color .2s;
+  }
+  .logo:hover { background: var(--pink); color: var(--white); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--text); border-color: var(--pink); }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #EEF6FB 60%, var(--pink-light) 100%);
+    padding: 96px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(232,66,111,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp .6s .1s forwards;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--text);
+    line-height: 1.15;
+    max-width: 640px;
+    margin: 0 auto 16px;
+    opacity: 0;
+    animation: fadeUp .6s .2s forwards;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    opacity: 0;
+    animation: fadeUp .6s .3s forwards;
+  }
+  .hero .btn-primary {
+    opacity: 0;
+    animation: fadeUp .6s .4s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 28px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(232,66,111,.25);
+  }
+  .btn-primary:hover {
+    background: var(--pink-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(232,66,111,.35);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--pink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px 26px;
+    border-radius: 6px;
+    border: 2px solid var(--pink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, color .2s, transform .15s;
+  }
+  .btn-outline:hover {
+    background: var(--pink);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  .btn-dark {
+    display: inline-block;
+    background: var(--text);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 28px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    width: 100%;
+    text-align: center;
+  }
+  .btn-dark:hover { background: #111; transform: translateY(-1px); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 72px 48px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    color: var(--text);
+    margin-bottom: 40px;
+  }
+
+  /* ── PRODUCTS GRID (HOME) ── */
+  .products-section { background: var(--white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    border: 1px solid var(--gray-mid);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow .25s, transform .25s, border-color .25s;
+    position: relative;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    transform: translateY(-3px);
+    border-color: var(--pink-light);
+  }
+  .product-image {
+    width: 100%; aspect-ratio: 1;
+    background: var(--gray-light);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-placeholder);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-destacado {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--pink);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .badge-oferta {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--blue-accent);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .product-info { padding: 16px; }
+  .product-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .product-volume {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .product-price {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+  .product-price strong {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── BENEFITS ── */
+  .benefits-section {
+    background: var(--blue);
+    border-top: 1px solid var(--blue-mid);
+    border-bottom: 1px solid var(--blue-mid);
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .benefit-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--pink-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 22px;
+    transition: transform .2s, border-color .2s;
+  }
+  .benefit-icon:hover { transform: scale(1.1); border-color: var(--pink); }
+  .benefit h3 { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .benefit p { font-size: 13px; color: var(--text-secondary); }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(120deg, #1a1a2e 0%, #16213e 100%);
+    text-align: center;
+    padding: 72px 48px;
+  }
+  .cta-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    color: #ccc;
+    padding: 56px 48px 24px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-brand .logo-footer {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    display: inline-block;
+    margin-bottom: 10px;
+    border: 2px solid var(--pink);
+    padding: 3px 12px;
+    border-radius: 4px;
+  }
+  .footer-brand p { font-size: 13px; color: #999; margin-bottom: 16px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-links a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .social-links a:hover { border-color: var(--pink); color: var(--pink); }
+  .footer-col h4 { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 14px; letter-spacing: .5px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: #999; text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--pink); }
+  .footer-col p { font-size: 13px; color: #999; line-height: 1.8; }
+  .footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+  }
+
+  /* ── PAGE: PRODUCTOS ── */
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 48px;
+  }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    padding: 14px 48px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--gray-mid);
+    background: var(--gray-light);
+  }
+  .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--pink); }
+
+  /* SEARCH BAR */
+  .search-bar-wrap {
+    padding: 20px 48px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-mid);
+  }
+  .search-bar {
+    display: flex; gap: 12px; max-width: 100%;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 11px 18px;
+    border: 2px solid var(--gray-mid);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .search-bar input::placeholder { color: var(--text-placeholder); }
+  .search-bar input:focus { border-color: var(--blue-accent); }
+  .search-bar button {
+    background: var(--text);
+    color: var(--white);
+    border: none;
+    padding: 11px 28px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .search-bar button:hover { background: var(--pink); }
+
+  /* SIDEBAR FILTERS */
+  .sidebar {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 24px;
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+  }
+  .sidebar h3 {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--pink-light);
+  }
+  .filter-group { margin-bottom: 24px; }
+  .filter-group h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .filter-group label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-secondary);
+    cursor: pointer;
+    margin-bottom: 7px;
+    transition: color .15s;
+  }
+  .filter-group label:hover { color: var(--pink); }
+  .filter-group input[type=checkbox] { accent-color: var(--pink); width: 14px; height: 14px; }
+  .price-range {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .price-range input[type=range] {
+    accent-color: var(--pink);
+    width: 100%;
+  }
+  .price-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+  .price-display { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+
+  .btn-apply {
+    width: 100%;
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    padding: 11px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s;
+    margin-bottom: 8px;
+  }
+  .btn-apply:hover { background: var(--pink-dark); }
+  .btn-clear {
+    width: 100%;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--gray-mid);
+    padding: 9px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-clear:hover { border-color: var(--pink); color: var(--pink); }
+
+  /* CATALOG MAIN */
+  .catalog-main {}
+  .catalog-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .catalog-header p { font-size: 13px; color: var(--text-secondary); }
+  .catalog-header p span { font-weight: 600; color: var(--text); }
+  .sort-select {
+    padding: 8px 14px;
+    border: 1px solid var(--gray-mid);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    background: var(--white);
+    transition: border-color .2s;
+  }
+  .sort-select:focus { border-color: var(--blue-accent); }
+
+  .products-grid-catalog {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* PAGINATION */
+  .pagination {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 32px;
+  }
+  .pagination button {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gray-mid);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text-secondary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .pagination button:hover,
+  .pagination button.active {
+    border-color: var(--pink);
+    color: var(--pink);
+    background: var(--pink-light);
+  }
+
+  /* ── PAGE: CONTACTO ── */
+  .contact-header {
+    background: linear-gradient(135deg, var(--blue) 0%, #EEF6FB 100%);
+    padding: 56px 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--blue-mid);
+  }
+  .contact-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .contact-header p { font-size: 16px; color: var(--text-secondary); }
+
+  .contact-body {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px;
+  }
+
+  /* FORM */
+  .contact-form-card {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: 14px;
+    padding: 36px;
+  }
+  .contact-form-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .form-group label span { color: var(--pink); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    resize: vertical;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--text-placeholder); }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(232,66,111,.1); }
+  .form-group textarea { min-height: 110px; }
+  .privacy-check {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text-secondary);
+    margin-bottom: 20px; cursor: pointer;
+  }
+  .privacy-check input { accent-color: var(--pink); margin-top: 2px; flex-shrink: 0; }
+
+  /* CONTACT INFO */
+  .contact-info-card {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .info-block {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .info-block:hover { border-color: var(--pink-light); box-shadow: 0 4px 16px rgba(232,66,111,.1); }
+  .info-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: var(--blue);
+    border: 1px solid var(--blue-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .info-block h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .info-block p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .social-section {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .social-section h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+  .social-buttons {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .social-btn {
+    padding: 9px;
+    border: 1px solid var(--gray-mid);
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--gray-light);
+    cursor: pointer;
+    text-align: center;
+    transition: border-color .2s, color .2s, background .2s;
+    text-decoration: none;
+    display: block;
+  }
+  .social-btn:hover { border-color: var(--pink); color: var(--pink); background: var(--pink-light); }
+
+  .hours-section {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .hours-section h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .hours-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--text-secondary);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row span:first-child { color: var(--text); font-weight: 500; }
+  .hours-row span.closed { color: var(--text-muted); }
+
+  /* MAP placeholder */
+  .map-section {
+    margin: 0 48px 48px;
+    max-width: calc(1100px + 96px - 96px);
+    margin-left: auto; margin-right: auto;
+    padding: 0 48px;
+  }
+  .map-placeholder {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-mid);
+    border-radius: 14px;
+    height: 240px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(93,173,226,.04) 20px, rgba(93,173,226,.04) 21px
+    );
+  }
+  .map-pin {
+    background: var(--pink);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+  .map-icon { font-size: 28px; position: relative; z-index: 1; }
+
+  /* ── MEDIA ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .catalog-layout { grid-template-columns: 1fr; padding: 24px; }
+    .sidebar { position: static; }
+    .products-grid-catalog { grid-template-columns: repeat(2, 1fr); }
+    .contact-body { grid-template-columns: 1fr; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">ASEFULL</a>
+  <ul class="nav-links">
+    <li><a href="#" id="nav-inicio" class="active" onclick="showPage('home')">Inicio</a></li>
+    <li><a href="#" id="nav-productos" onclick="showPage('productos')">Productos</a></li>
+    <li><a href="#" id="nav-contacto" onclick="showPage('contacto')">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════════════════════
+     PAGE: HOME
+════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">ASEFULL</div>
+    <h1>Limpieza y frescura para tu hogar</h1>
+    <p>Productos de aseo e higiene personal de alta calidad</p>
+    <a class="btn-primary" href="#" onclick="showPage('productos')">Ver productos →</a>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section class="products-section" style="padding: 64px 48px;">
+    <div class="section-label">Selección especial</div>
+    <div class="section-title">Productos Destacados</div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">IMAGEN</div>
+        <div class="product-info">
+          <div class="product-name">Ambientador Spray</div>
+          <div class="product-volume">800 ML · 1/2 Galón · 1 Galón</div>
+          <div class="product-price">Desde <strong>$32.000</strong></div>
+          <button class="btn-dark" onclick="showPage('productos')">Agregar al carrito</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">IMAGEN</div>
+        <div class="product-info">
+          <div class="product-name">Jabón de Manos</div>
+          <div class="product-volume">400 ML · 1/2 Galón · 1 Galón</div>
+          <div class="product-price">Desde <strong>$9.000</strong></div>
+          <button class="btn-dark" onclick="showPage('productos')">Agregar al carrito</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">IMAGEN</div>
+        <div class="product-info">
+          <div class="product-name">Limpia Vidrios</div>
+          <div class="product-volume">800 ML · 1/2 Galón · 1 Galón</div>
+          <div class="product-price">Desde <strong>$9.000</strong></div>
+          <button class="btn-dark" onclick="showPage('productos')">Agregar al carrito</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="badge-destacado">DESTACADO</div>
+        <div class="product-image">IMAGEN</div>
+        <div class="product-info">
+          <div class="product-name">Gel Antibacterial</div>
+          <div class="product-volume">800 ML · 1/2 Galón · 1 Galón</div>
+          <div class="product-price">Desde <strong>$9.000</strong></div>
+          <button class="btn-dark" onclick="showPage('productos')">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="benefits-section">
+    <div style="text-align:center; margin-bottom: 40px;">
+      <div class="section-label">Nuestro compromiso</div>
+      <div class="section-title" style="margin-bottom:0;">¿Por qué elegir ASEFULL?</div>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit">
+        <div class="benefit-icon">⭐</div>
+        <h3>Alta Calidad</h3>
+        <p>Ingredientes certificados</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">💰</div>
+        <h3>Precios Justos</h3>
+        <p>Economía para tu familia</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🌿</div>
+        <h3>Eco Responsable</h3>
+        <p>Fórmulas amigables con el ambiente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>¿Listo para un hogar más limpio con ASEFULL?</h2>
+    <a class="btn-primary" href="#" onclick="showPage('productos')">Ver todos los productos →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-footer">ASEFULL</div>
+        <p>Tu aliado en limpieza e higiene personal.</p>
+        <div class="social-links">
+          <a href="#">fb</a>
+          <a href="#">ig</a>
+          <a href="#">tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Inicio</a></li>
+          <li><a href="#" onclick="showPage('productos')">Productos</a></li>
+          <li><a href="#" onclick="showPage('contacto')">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="#">Limpieza hogar</a></li>
+          <li><a href="#">Higiene personal</a></li>
+          <li><a href="#">Desinfectantes</a></li>
+          <li><a href="#">Cuidado del auto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>info@asefull.co<br>+57 300 000 0000<br>Bogotá, Colombia</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ASEFULL — Todos los derechos reservados</div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: PRODUCTOS
+════════════════════════════════ -->
+<div class="page" id="page-productos">
+
+  <div class="breadcrumb">
+    <a href="#" onclick="showPage('home')">Inicio</a> › Productos
+  </div>
+
+  <div class="search-bar-wrap">
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar: Blanqueador, Silicona, Jabón…">
+      <button>Buscar</button>
+    </div>
+  </div>
+
+  <div class="catalog-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Filtros</h3>
+
+      <div class="filter-group">
+        <h4>Categoría</h4>
+        <label><input type="checkbox"> Limpieza hogar</label>
+        <label><input type="checkbox"> Higiene personal</label>
+        <label><input type="checkbox"> Desinfectantes</label>
+        <label><input type="checkbox"> Cuidado del auto</label>
+        <label><input type="checkbox"> Ambientadores</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Rango de precio</h4>
+        <div class="price-range">
+          <input type="range" min="1000" max="100000" value="60000" id="priceRange" oninput="updatePrice(this.value)">
+          <div class="price-labels"><span>$1.000</span><span>$100.000</span></div>
+          <div class="price-display" id="priceDisplay">Hasta: $60.000</div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Presentación</h4>
+        <label><input type="checkbox"> 250 ML</label>
+        <label><input type="checkbox" checked> 850 ML</label>
+        <label><input type="checkbox"> 1/2 Galón</label>
+        <label><input type="checkbox"> 1 Galón</label>
+        <label><input type="checkbox"> Garrafa</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Tipo</h4>
+        <label><input type="checkbox" checked> Líquido</label>
+        <label><input type="checkbox"> Spray</label>
+        <label><input type="checkbox"> Pastilla / Sólido</label>
+      </div>
+
+      <button class="btn-apply">Aplicar filtros</button>
+      <button class="btn-clear">Limpiar filtros</button>
+    </aside>
+
+    <!-- CATALOG MAIN -->
+    <main class="catalog-main">
+      <div class="catalog-header">
+        <p><span>12</span> productos encontrados</p>
+        <select class="sort-select">
+          <option>Relevancia</option>
+          <option>Precio: menor a mayor</option>
+          <option>Precio: mayor a menor</option>
+          <option>Más nuevo</option>
+        </select>
+      </div>
+
+      <div class="products-grid-catalog">
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Ambientador Spray</div>
+            <div class="product-volume">200ml · 800ml · 1/2 Gal · 1 Gal</div>
+            <div class="product-price">Desde <strong>$6.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Blanqueador</div>
+            <div class="product-volume">1/2 Galón · 1 Galón · Garrafa</div>
+            <div class="product-price">Desde <strong>$5.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="badge-oferta">OFERTA</div>
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Ropa Color</div>
+            <div class="product-volume">1/2 Galón · 1 Galón · Garrafa</div>
+            <div class="product-price">Desde <strong>$6.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Silicona</div>
+            <div class="product-volume">800ml · 1/2 Galón</div>
+            <div class="product-price">Desde <strong>$6.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Limpia Vidrios</div>
+            <div class="product-volume">800ml · 1/2 Galón · 1 Galón</div>
+            <div class="product-price">Desde <strong>$9.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Shampoo (Jabón Rey)</div>
+            <div class="product-volume">800ml · 1/2 Galón · 1 Galón</div>
+            <div class="product-price">Desde <strong>$9.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Jabón de Manos</div>
+            <div class="product-volume">850ml · 1/2 Galón · 1 Galón</div>
+            <div class="product-price">Desde <strong>$9.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Ambientador Pisos</div>
+            <div class="product-volume">850ml · 1/2 Galón · 1 Galón</div>
+            <div class="product-price">Desde <strong>$9.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">IMAGEN</div>
+          <div class="product-info">
+            <div class="product-name">Desengrasante</div>
+            <div class="product-volume">800ml · 1/2 Galón · 1 Galón</div>
+            <div class="product-price">Desde <strong>$1.000</strong></div>
+            <button class="btn-dark">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pagination">
+        <button>«</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>»</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+      <div class="logo-footer" style="font-family:'DM Serif Display',serif;font-size:18px;color:#fff;border:2px solid var(--pink);padding:3px 12px;border-radius:4px;display:inline-block;">ASEFULL</div>
+      <p style="font-size:13px;color:#999;">info@asefull.co</p>
+      <nav style="font-size:13px;"><a href="#" onclick="showPage('home')" style="color:#999;text-decoration:none;margin-right:16px;">Inicio</a><a href="#" onclick="showPage('productos')" style="color:#999;text-decoration:none;margin-right:16px;">Productos</a><a href="#" onclick="showPage('contacto')" style="color:#999;text-decoration:none;">Contacto</a></nav>
+      <div style="font-size:13px;color:#999;">fb · ig · tw</div>
+    </div>
+    <div class="footer-bottom">© 2025 ASEFULL — Todos los derechos reservados</div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: CONTACTO
+════════════════════════════════ -->
+<div class="page" id="page-contacto">
+
+  <div class="contact-header">
+    <h1>Contáctanos</h1>
+    <p>¿Tienes preguntas sobre nuestros productos? Estamos aquí para ayudarte.</p>
+  </div>
+
+  <div class="contact-body">
+    <!-- FORM -->
+    <div class="contact-form-card">
+      <h2>Envíanos un mensaje</h2>
+      <div class="form-group">
+        <label>Nombre completo <span>*</span></label>
+        <input type="text" placeholder="Ej. María García">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico <span>*</span></label>
+        <input type="email" placeholder="ejemplo@correo.com">
+      </div>
+      <div class="form-group">
+        <label>Teléfono (opcional)</label>
+        <input type="tel" placeholder="+57 300 000 0000">
+      </div>
+      <div class="form-group">
+        <label>Asunto</label>
+        <input type="text" placeholder="Consulta sobre un producto ASEFULL">
+      </div>
+      <div class="form-group">
+        <label>Mensaje <span>*</span></label>
+        <textarea placeholder="Escribe tu mensaje aquí…"></textarea>
+      </div>
+      <label class="privacy-check">
+        <input type="checkbox">
+        Acepto la política de privacidad y tratamiento de datos
+      </label>
+      <button class="btn-primary" style="width:100%;justify-content:center;display:block;text-align:center;">Enviar mensaje →</button>
+    </div>
+
+    <!-- INFO -->
+    <div class="contact-info-card">
+      <div class="info-block">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Teléfono</h4>
+          <p>+57 (1) 234-5678<br>Lun–Vie 8am–6pm</p>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon">✉️</div>
+        <div>
+          <h4>Correo electrónico</h4>
+          <p>info@asefull.co<br>ventas@asefull.co</p>
+        </div>
+      </div>
+      <div class="info-block">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Dirección</h4>
+          <p>Bogotá, Colombia<br>Cundinamarca</p>
+        </div>
+      </div>
+
+      <div class="social-section">
+        <h4>Redes sociales</h4>
+        <div class="social-buttons">
+          <a class="social-btn" href="#">Facebook</a>
+          <a class="social-btn" href="#">Instagram</a>
+          <a class="social-btn" href="#">WhatsApp</a>
+          <a class="social-btn" href="#">TikTok</a>
+        </div>
+      </div>
+
+      <div class="hours-section">
+        <h4>Horario de atención</h4>
+        <div class="hours-row"><span>Lun – Vie</span><span>8:00am – 6:00pm</span></div>
+        <div class="hours-row"><span>Sábado</span><span>9:00am – 2:00pm</span></div>
+        <div class="hours-row"><span>Domingo</span><span class="closed">Cerrado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <div class="map-placeholder">
+      <div class="map-icon">🗺️</div>
+      <div class="map-pin">ASEFULL — Bogotá, Colombia</div>
+      <p style="font-size:12px;position:relative;z-index:1;">[ MAPA INTERACTIVO — PLACEHOLDER ]</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+      <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#fff;border:2px solid var(--pink);padding:3px 12px;border-radius:4px;display:inline-block;">ASEFULL</div>
+      <p style="font-size:13px;color:#999;">info@asefull.co</p>
+      <nav style="font-size:13px;"><a href="#" onclick="showPage('home')" style="color:#999;text-decoration:none;margin-right:16px;">Inicio</a><a href="#" onclick="showPage('productos')" style="color:#999;text-decoration:none;margin-right:16px;">Productos</a><a href="#" onclick="showPage('contacto')" style="color:#999;text-decoration:none;">Contacto</a></nav>
+      <div style="font-size:13px;color:#999;">fb · ig · tw</div>
+    </div>
+    <div class="footer-bottom">© 2025 ASEFULL — Todos los derechos reservados</div>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const map = { home: 'nav-inicio', productos: 'nav-productos', contacto: 'nav-contacto' };
+    document.getElementById(map[id])?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  function updatePrice(val) {
+    const formatted = parseInt(val).toLocaleString('es-CO');
+    document.getElementById('priceDisplay').textContent = 'Hasta: $' + formatted;
+  }
+
+  // Intercept all onclick nav links
+  document.querySelectorAll('[onclick]').forEach(el => {
+    el.addEventListener('click', e => e.preventDefault());
+  });
+
+  // Pagination interaction
+  document.querySelectorAll('.pagination button').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.pagination button').forEach(b => b.classList.remove('active'));
+      if (this.textContent !== '«' && this.textContent !== '»') {
+        this.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
